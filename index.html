@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti Karen</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+color:white;
+text-align:center;
+overflow:hidden;
+background: radial-gradient(circle at top,#7f5af0,#ff4d6d,#a18cd1);
+}
+
+/* INTRO */
+
+#intro{
+position:fixed;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background: linear-gradient(-45deg,#7f5af0,#a18cd1,#ff4d6d,#ff9a9e);
+background-size:400% 400%;
+animation:bgMove 12s infinite;
+z-index:999;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.heartGame span{
+font-size:70px;
+cursor:pointer;
+margin:15px;
+transition:.3s;
+}
+
+.heartGame span:hover{
+transform:scale(1.3);
+}
+
+/* BOTONES */
+
+button{
+padding:12px 30px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-size:16px;
+margin:10px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.yes{
+background:#ff4d6d;
+color:white;
+}
+
+.no{
+background:#444;
+color:white;
+}
+
+/* MINI JUEGO */
+
+#game2{
+display:none;
+margin-top:80px;
+}
+
+/* ANILLO */
+
+#ringScene{
+display:none;
+position:fixed;
+width:100%;
+height:100%;
+background: radial-gradient(circle,#a18cd1,#7f5af0);
+z-index:999;
+}
+
+.ring{
+font-size:130px;
+margin-top:120px;
+animation:ringGrow 2s forwards;
+transform:scale(0);
+}
+
+@keyframes ringGrow{
+0%{transform:scale(0);}
+70%{transform:scale(1.3);}
+100%{transform:scale(1);}
+}
+
+#married{
+display:none;
+font-size:40px;
+margin-top:30px;
+animation:fadeIn 1s forwards;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* TULIPAN ESCENA */
+
+#tulipScene{
+display:none;
+position:fixed;
+width:100%;
+height:100%;
+background: radial-gradient(circle,#7f5af0,#ff4d6d);
+z-index:999;
+overflow:hidden;
+}
+
+/* TALLO */
+
+.stem{
+width:8px;
+height:0;
+background:#4caf50;
+margin:auto;
+margin-top:300px;
+animation:growStem 2s forwards;
+}
+
+@keyframes growStem{
+to{height:180px;}
+}
+
+/* FLOR */
+
+.flower{
+font-size:60px;
+opacity:0;
+animation:openFlower 2s forwards;
+animation-delay:2s;
+}
+
+@keyframes openFlower{
+from{opacity:0; transform:scale(0);}
+to{opacity:1; transform:scale(1.4);}
+}
+
+/* BRILLOS */
+
+.sparkle{
+position:absolute;
+font-size:18px;
+animation:sparkMove 4s infinite;
+}
+
+@keyframes sparkMove{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-200px);opacity:0;}
+}
+
+.tulipText{
+font-size:28px;
+margin-top:20px;
+opacity:0;
+animation:fadeText 2s forwards;
+animation-delay:3s;
+}
+
+@keyframes fadeText{
+to{opacity:1;}
+}
+
+/* PREGUNTAS */
+
+.question{
+display:none;
+margin:60px;
+}
+
+/* SOBRE */
+
+#envelopeContainer{
+display:none;
+margin-top:60px;
+}
+
+.envelope{
+width:360px;
+height:260px;
+margin:auto;
+position:relative;
+}
+
+.envelope-base{
+background:white;
+width:100%;
+height:100%;
+border-radius:10px;
+}
+
+.letter{
+background:#fff8dc;
+color:black;
+padding:20px;
+border-radius:10px;
+height:300px;
+overflow-y:auto;
+margin-top:-200px;
+}
+
+.bigHeart{
+font-size:60px;
+animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+50%{transform:scale(1.2);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+
+<div id="intro">
+
+<h1>Para ti Karen 💜</h1>
+<p>Empecemos con algo divertido 😏</p>
+<p>Elige tu corazón favorito</p>
+
+<div class="heartGame">
+<span onclick="pickHeart('rojo')">❤️</span>
+<span onclick="pickHeart('morado')">💜</span>
+<span onclick="pickHeart('rosa')">💖</span>
+</div>
+
+<p id="gameText"></p>
+
+</div>
+
+<!-- MINI JUEGO -->
+
+<div id="game2">
+
+<h1>Mini juego 😏</h1>
+
+<p id="funQuestion"></p>
+
+<button onclick="answerFun('yo')">Yo</button>
+<button onclick="answerFun('tu')">Tú</button>
+
+<p id="funMessage"></p>
+
+</div>
+
+<!-- ANILLO -->
+
+<div id="ringScene">
+
+<h1>💍 Toma pa ti un anillo para seguir siempre juntos</h1>
+
+<div class="ring">💍</div>
+
+<button class="yes" onclick="acceptLove()">ACEPTO AMOR</button>
+
+<div id="married">
+💒 👰 🤵 💜<br>
+¡Ahora oficialmente juntos!
+</div>
+
+</div>
+
+<!-- TULIPAN -->
+
+<div id="tulipScene">
+
+<div class="stem"></div>
+<div class="flower">🌷</div>
+
+<div class="sparkle" style="left:30%;">✨</div>
+<div class="sparkle" style="left:60%;">✨</div>
+<div class="sparkle" style="left:45%;">✨</div>
+
+<div class="tulipText">Así crece mi amor por ti 💜</div>
+
+</div>
+
+<h1 id="mainTitle" style="display:none;">Hay algo importante que quiero preguntarte...</h1>
+
+<!-- PREGUNTAS -->
+
+<div id="q1" class="question">
+<h2>¿Quieres seguir conmigo?</h2>
+<button class="yes" onclick="nextQuestion(1)">SI</button>
+<button class="no" onclick="noAnswer()">NO</button>
+</div>
+
+<div id="q2" class="question">
+<h2>¿Estás segura?</h2>
+<button class="yes" onclick="nextQuestion(2)">SI</button>
+<button class="no" onclick="noAnswer()">NO</button>
+</div>
+
+<div id="q3" class="question">
+<h2>¿Prometes arreglar desde el corazón?</h2>
+<button class="yes" onclick="nextQuestion(3)">SI</button>
+<button class="no" onclick="noAnswer()">NO</button>
+</div>
+
+<div id="q4" class="question">
+<h2>Entonces… ¿arreglamos?</h2>
+<button class="yes" onclick="showEnvelope()">SI</button>
+<button class="no" onclick="noAnswer()">NO</button>
+</div>
+
+<!-- SOBRE -->
+
+<div id="envelopeContainer">
+<div class="envelope">
+
+<div class="envelope-base"></div>
+
+<div class="letter">
+
+<h2>Este es mi mensaje ❤️</h2>
+
+
+<p>Me gustaría empezar diciendo algo claro yo quiero seguir contigo, y quiero que esto funcione. No quiero empezar con otra persona, porque si sigo aquí es porque todavía creo en nosotros. Pero también quiero que entiendas algo importante: esto es de los dos. No puede ser que solo uno esté intentando arreglar mientras el otro solo escucha y repite “ya sé” o “sí sé” sin hacer nada diferente.</p>
+
+<p>Sobre lo que mencionaste de que te dije “no piensas”, estás malinterpretando lo que quise decir. No fue un ataque a tu inteligencia ni nada parecido. Me refería a que no estabas pensando en las consecuencias de lo que pasó, ni en cómo me afectó. Para mí, pensar también es hacerse responsable y actuar para mejorar.
+
+<p>Lo mismo con “no me importa lo que hagas”. No lo dije porque realmente no me importes. Lo dije porque estaba cansado. Cansado de pedir que arregles las cosas y sentir que no había un esfuerzo real.  
+
+<p> Tienes que entender que también me canso. También me agota sentir que hablo y no soy entendido. No estoy diciendo que yo sea perfecto. Seguro también me equivoco en cómo digo las cosas. Pero al menos estoy aquí explicando lo que siento porque quiero arreglarlo.
+
+<p>En vacaciones me dijiste que ya habías cambiado. Yo quiero creer en eso. Pero las palabras se demuestran con hechos. Este es el momento perfecto para demostrarme que lo que dijiste no fue solo algo para calmar el momento.  
+
+<p>Yo no quiero pelear. No quiero competir a ver quién tiene más razón. Quiero que ambos reconozcamos lo que hicimos mal y que ambos hagamos algo para mejorar. 
+  
+<p>Porque una relación no se arregla sola. Se arregla con intención, con humildad, con acciones y con ganas reales de mejorar. Y yo estoy dispuesto a poner de mi parte, pero necesito ver que tú también lo estás.
+ 
+  <p>❤️ESPERO TE GUSTE MUCHO❤️
+  <div class="bigHeart">❤️</div>
+
+</div>
+</div>
+</div>
+
+<script>
+
+/* CORAZON */
+
+function pickHeart(color){
+
+if(color==="morado"){
+document.getElementById("gameText").innerHTML="💜 Sabía que elegirías ese...";
+setTimeout(()=>{
+document.getElementById("intro").style.display="none";
+document.getElementById("game2").style.display="block";
+startFunGame();
+},1500);
+}else{
+document.getElementById("gameText").innerHTML="Ese no es 😏 intenta otra vez";
+}
+
+}
+
+/* PREGUNTAS */
+
+const funQuestions=[
+"¿Quién es más terco?",
+"¿Quién se enoja más rápido?",
+"¿Quién es más celoso?",
+"¿Quién ama más?",
+"¿Quién extraña más?",
+"¿Quién pide perdón primero?",
+"¿Quién piensa más en el otro?",
+"¿Quién es más dramático?",
+"¿Quién es más cariñoso?",
+"¿Quién quiere que esto funcione más?"
+];
+
+let currentFun=0;
+
+function startFunGame(){
+document.getElementById("funQuestion").innerHTML=funQuestions[0];
+}
+
+function answerFun(type){
+
+if(type==="yo"){
+document.getElementById("funMessage").innerHTML="puede ser jiji";
+}else{
+document.getElementById("funMessage").innerHTML="mmm interesante 😏";
+}
+
+setTimeout(()=>{
+
+currentFun++;
+
+if(currentFun<funQuestions.length){
+document.getElementById("funQuestion").innerHTML=funQuestions[currentFun];
+document.getElementById("funMessage").innerHTML="";
+}else{
+document.getElementById("game2").style.display="none";
+startRing();
+}
+
+},1000);
+
+}
+
+/* ANILLO */
+
+function startRing(){
+document.getElementById("ringScene").style.display="block";
+}
+
+function acceptLove(){
+
+document.getElementById("married").style.display="block";
+
+setTimeout(()=>{
+document.getElementById("ringScene").style.display="none";
+startTulip();
+},2500);
+
+}
+
+/* TULIPAN */
+
+function startTulip(){
+
+document.getElementById("tulipScene").style.display="block";
+
+setTimeout(()=>{
+document.getElementById("tulipScene").style.display="none";
+document.getElementById("mainTitle").style.display="block";
+document.getElementById("q1").style.display="block";
+},5000);
+
+}
+
+/* RELACION */
+
+function nextQuestion(current){
+document.getElementById("q"+current).style.display="none";
+document.getElementById("q"+(current+1)).style.display="block";
+}
+
+function showEnvelope(){
+document.getElementById("q4").style.display="none";
+document.getElementById("envelopeContainer").style.display="block";
+}
+
+function noAnswer(){
+alert("Entonces no tiene sentido seguir leyendo...");
+location.reload();
+}
+
+</script>
+
+</body>
+</html>
